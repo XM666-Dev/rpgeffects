@@ -1,0 +1,6 @@
+{
+  "effect.rpgeffects.burning": "Burning",
+  "effect.rpgeffects.burning.description": "Burn continuously and take increased fire damage",
+  "effect.rpgeffects.heavy_steps": "Heavy Steps",
+  "effect.rpgeffects.heavy_steps.description": "Reduces jump height"
+}
