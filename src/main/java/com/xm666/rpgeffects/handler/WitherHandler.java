@@ -5,9 +5,6 @@ public final class WitherHandler {
     private static final int BASE_DAMAGE_INTERVAL = 40;
     private static final int MAX_FREQUENCY_AMPLIFIER = 5;
 
-    private WitherHandler() {
-    }
-
     public static int getDamageFrequency(int amplifier) {
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
             return 1;

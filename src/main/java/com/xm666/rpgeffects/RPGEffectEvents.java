@@ -8,9 +8,6 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 @EventBusSubscriber(modid = RPGEffects.MODID)
 public final class RPGEffectEvents {
-    private RPGEffectEvents() {
-    }
-
     @SubscribeEvent
     public static void increaseFireDamage(LivingIncomingDamageEvent event) {
         MobEffectInstance burning = event.getEntity().getEffect(RPGMobEffects.BURNING);

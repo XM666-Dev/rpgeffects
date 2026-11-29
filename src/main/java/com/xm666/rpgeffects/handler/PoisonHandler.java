@@ -5,9 +5,6 @@ public final class PoisonHandler {
     private static final int BASE_DAMAGE_INTERVAL = 25;
     private static final int MAX_FREQUENCY_AMPLIFIER = 4;
 
-    private PoisonHandler() {
-    }
-
     public static int getDamageFrequency(int amplifier) {
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
             return 1;

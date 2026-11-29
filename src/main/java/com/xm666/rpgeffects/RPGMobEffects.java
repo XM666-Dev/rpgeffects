@@ -27,9 +27,6 @@ public final class RPGMobEffects {
                             -0.25,
                             AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
-    private RPGMobEffects() {
-    }
-
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);
     }

@@ -5,9 +5,6 @@ public final class RegenerationHandler {
     private static final int BASE_HEALING_INTERVAL = 50;
     private static final int MAX_FREQUENCY_AMPLIFIER = 5;
 
-    private RegenerationHandler() {
-    }
-
     public static int getHealingInterval(int amplifier) {
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
             return MIN_HEALING_INTERVAL;
