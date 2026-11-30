@@ -11,6 +11,6 @@ public final class BurningEffect extends MobEffect {
 
     @Override
     public void onEffectStarted(LivingEntity livingEntity, int amplifier) {
-        livingEntity.igniteForTicks(20);
+        livingEntity.setRemainingFireTicks(20);
     }
 }

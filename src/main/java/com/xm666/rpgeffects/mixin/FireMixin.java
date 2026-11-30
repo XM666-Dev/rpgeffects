@@ -19,7 +19,7 @@ public class FireMixin {
             var burning = living.getEffect(RPGMobEffects.BURNING);
             if (burning == null) return amount;
 
-            return amount + burning.getAmplifier();
+            return Math.scalb(amount, burning.getAmplifier());
         }
 
         @ModifyArg(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setRemainingFireTicks(I)V", ordinal = 1))
