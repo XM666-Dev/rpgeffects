@@ -22,7 +22,7 @@ public class PoisonMixin {
         @ModifyArg(method = "applyEffectTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
         private float compensateLostDamage(float amount, @Local(argsOnly = true) LivingEntity entity, @Local(argsOnly = true) int amplifier) {
             var compensatedDamage = PoisonHandler.getCompensatedDamage(amount, amplifier);
-            var nonLethalDamage = entity.getAbsorptionAmount() + entity.getHealth() - 1.0F;
+            var nonLethalDamage = entity.getHealth() - 1.0F;
             return Math.clamp(nonLethalDamage, 0.0F, compensatedDamage);
         }
     }

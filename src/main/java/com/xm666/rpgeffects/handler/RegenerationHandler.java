@@ -12,12 +12,12 @@ public final class RegenerationHandler {
         return Math.max(BASE_HEALING_INTERVAL >> amplifier, MIN_HEALING_INTERVAL);
     }
 
-    public static float getHealingAmount(float baseAmount, int amplifier, float missingHealth) {
+    public static float getHealingAmount(float baseAmount, int amplifier) {
         if (amplifier <= MAX_FREQUENCY_AMPLIFIER) {
             return baseAmount;
         }
 
         double scaledAmount = Math.scalb((double) baseAmount, amplifier - MAX_FREQUENCY_AMPLIFIER);
-        return (float) Math.min(scaledAmount, missingHealth);
+        return (float) scaledAmount;
     }
 }
