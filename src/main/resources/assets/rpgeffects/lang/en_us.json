@@ -2,5 +2,13 @@
   "effect.rpgeffects.burning": "Burning",
   "effect.rpgeffects.burning.description": "Burn continuously and take increased fire damage",
   "effect.rpgeffects.heavy_steps": "Heavy Steps",
-  "effect.rpgeffects.heavy_steps.description": "Reduces jump height"
+  "effect.rpgeffects.heavy_steps.description": "Reduces jump height",
+  "rpgeffects.configuration.title": "RPG Effects Configuration",
+  "rpgeffects.configuration.section.rpgeffects.common.toml.title": "Common Configuration",
+  "rpgeffects.configuration.section.rpgeffects.common.toml": "Common",
+  "rpgeffects.configuration.effects": "Effects",
+  "rpgeffects.configuration.effects.tooltip": "Configure damage and healing effect scaling.",
+  "rpgeffects.configuration.effects.button": "Configure",
+  "rpgeffects.configuration.linearEffectScaling": "Linear Effect Scaling",
+  "rpgeffects.configuration.linearEffectScaling.tooltip": "Scale damage and healing amounts linearly with effect level instead of doubling them."
 }

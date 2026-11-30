@@ -1,11 +1,16 @@
 package com.xm666.rpgeffects.handler;
 
+import com.xm666.rpgeffects.RPGEffectsConfig;
+
 public final class WitherHandler {
     public static final int MIN_DAMAGE_INTERVAL = 10;
     private static final int BASE_DAMAGE_INTERVAL = 40;
     private static final int MAX_FREQUENCY_AMPLIFIER = 5;
 
     public static int getDamageFrequency(int amplifier) {
+        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+            return BASE_DAMAGE_INTERVAL;
+        }
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
             return 1;
         }
@@ -13,6 +18,9 @@ public final class WitherHandler {
     }
 
     public static float getCompensatedDamage(float baseDamage, int amplifier) {
+        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+            return baseDamage * (amplifier + 1.0F);
+        }
         var frequency = getDamageFrequency(amplifier);
         if (frequency >= MIN_DAMAGE_INTERVAL) {
             return baseDamage;

@@ -2,5 +2,13 @@
   "effect.rpgeffects.burning": "灼烧",
   "effect.rpgeffects.burning.description": "持续燃烧并受到更高的火焰伤害",
   "effect.rpgeffects.heavy_steps": "步履沉重",
-  "effect.rpgeffects.heavy_steps.description": "降低跳跃高度"
+  "effect.rpgeffects.heavy_steps.description": "降低跳跃高度",
+  "rpgeffects.configuration.title": "RPG Effects 配置",
+  "rpgeffects.configuration.section.rpgeffects.common.toml.title": "通用配置",
+  "rpgeffects.configuration.section.rpgeffects.common.toml": "通用",
+  "rpgeffects.configuration.effects": "效果",
+  "rpgeffects.configuration.effects.tooltip": "配置伤害与治疗效果的等级缩放方式。",
+  "rpgeffects.configuration.effects.button": "配置",
+  "rpgeffects.configuration.linearEffectScaling": "线性效果缩放",
+  "rpgeffects.configuration.linearEffectScaling.tooltip": "使伤害与治疗量随效果等级线性增长，而非每级翻倍。"
 }

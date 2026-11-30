@@ -4,7 +4,6 @@ import com.xm666.rpgeffects.effect.BurningEffect;
 import com.xm666.rpgeffects.effect.HeavyStepsEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -21,11 +20,5 @@ public final class RPGMobEffects {
 
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);
-    }
-
-    private static final class BasicEffect extends MobEffect {
-        private BasicEffect(MobEffectCategory category, int color) {
-            super(category, color);
-        }
     }
 }

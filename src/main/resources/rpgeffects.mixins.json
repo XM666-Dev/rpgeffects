@@ -8,6 +8,7 @@
     "CapOverrideMixin$MobEffectInstanceMixin",
     "EffectLevelMixin$PotionContentsMixin",
     "FireMixin$EntityMixin",
+    "HealOrHarmMixin$HealOrHarmMobEffectMixin",
     "PoisonMixin$PoisonMobEffectMixin",
     "RegenerationMixin$RegenerationMobEffectMixin",
     "WitherMixin$WitherMobEffectMixin"

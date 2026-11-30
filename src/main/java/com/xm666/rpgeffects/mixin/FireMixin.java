@@ -1,5 +1,6 @@
 package com.xm666.rpgeffects.mixin;
 
+import com.xm666.rpgeffects.RPGEffectsConfig;
 import com.xm666.rpgeffects.RPGMobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,7 +15,8 @@ public class FireMixin {
     private static class EntityMixin {
         @ModifyConstant(method = "baseTick", constant = @Constant(intValue = 20))
         private int modifyInterval(int constant) {
-            if (!((Object) this instanceof LivingEntity living)) return constant;
+            if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get() || !((Object) this instanceof LivingEntity living))
+                return constant;
 
             var burning = living.getEffect(RPGMobEffects.BURNING);
             if (burning == null) return constant;
@@ -29,6 +31,9 @@ public class FireMixin {
             var burning = living.getEffect(RPGMobEffects.BURNING);
             if (burning == null) return amount;
 
+            if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+                return amount * (burning.getAmplifier() + 2.0F);
+            }
             return Math.scalb(amount, burning.getAmplifier());
         }
 
