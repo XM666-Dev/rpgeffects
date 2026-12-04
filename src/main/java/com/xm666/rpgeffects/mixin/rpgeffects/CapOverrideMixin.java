@@ -1,4 +1,4 @@
-package com.xm666.rpgeffects.mixin;
+package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.server.commands.EffectCommands;

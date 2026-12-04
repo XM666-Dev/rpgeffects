@@ -4,20 +4,20 @@
   "plugin": "com.xm666.rpgeffects.MixinConfigPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CapOverrideMixin$EffectCommandsMixin",
-    "CapOverrideMixin$MobEffectInstanceDetailsMixin",
-    "CapOverrideMixin$MobEffectInstanceMixin",
-    "EffectLevelMixin$PotionContentsMixin",
-    "EnchantmentLevelMixin",
-    "FireMixin$EntityMixin",
-    "FireMixin$MobEffectInstanceMixin",
-    "HealOrHarmMixin$HealOrHarmMobEffectMixin",
-    "PoisonMixin$PoisonMobEffectMixin",
-    "RegenerationMixin$RegenerationMobEffectMixin",
-    "WitherMixin$WitherMobEffectMixin"
+    "rpgeffects.CapOverrideMixin$EffectCommandsMixin",
+    "rpgeffects.CapOverrideMixin$MobEffectInstanceDetailsMixin",
+    "rpgeffects.CapOverrideMixin$MobEffectInstanceMixin",
+    "rpgeffects.EffectLevelMixin$PotionContentsMixin",
+    "rpgeffects.EnchantmentLevelMixin",
+    "rpgeffects.FireMixin$EntityMixin",
+    "rpgeffects.FireMixin$MobEffectInstanceMixin",
+    "rpgeffects.HealOrHarmMixin$HealOrHarmMobEffectMixin",
+    "rpgeffects.PoisonMixin$PoisonMobEffectMixin",
+    "rpgeffects.RegenerationMixin$RegenerationMobEffectMixin",
+    "rpgeffects.WitherMixin$WitherMobEffectMixin"
   ],
   "client": [
-    "ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin",
+    "rpgeffects.ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin",
     "jade.JadeEffectLevelMixin"
   ],
   "injectors": {

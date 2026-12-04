@@ -1,4 +1,4 @@
-package com.xm666.rpgeffects.mixin;
+package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

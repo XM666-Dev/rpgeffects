@@ -10,14 +10,14 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import snownee.jade.addon.vanilla.StatusEffectsProvider;
 
-@Mixin(value = StatusEffectsProvider.class, remap = false)
+@Mixin(StatusEffectsProvider.class)
 public class JadeEffectLevelMixin {
     @Inject(method = "getEffectName", at = @At("HEAD"), cancellable = true)
-    private static void useNumericEffectLevel(MobEffectInstance effect, CallbackInfoReturnable<Component> callback) {
-        MutableComponent name = effect.getEffect().value().getDisplayName().copy();
-        if (effect.getAmplifier() >= 1) {
+    private static void useNumericEffectLevel(MobEffectInstance mobEffectInstance, CallbackInfoReturnable<Component> callback) {
+        MutableComponent name = mobEffectInstance.getEffect().value().getDisplayName().copy();
+        if (mobEffectInstance.getAmplifier() >= 1) {
             name.append(CommonComponents.SPACE)
-                    .append(Component.literal(Integer.toString(effect.getAmplifier() + 1)));
+                    .append(Component.literal(Integer.toString(mobEffectInstance.getAmplifier() + 1)));
         }
         callback.setReturnValue(name);
     }

@@ -1,4 +1,4 @@
-package com.xm666.rpgeffects.mixin;
+package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import net.minecraft.client.gui.screens.inventory.EffectRenderingInventoryScreen;
 import net.minecraft.network.chat.CommonComponents;

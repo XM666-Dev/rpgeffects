@@ -1,4 +1,4 @@
-package com.xm666.rpgeffects.mixin;
+package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.xm666.rpgeffects.handler.RegenerationHandler;

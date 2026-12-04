@@ -1,4 +1,4 @@
-package com.xm666.rpgeffects.mixin;
+package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import com.xm666.rpgeffects.RPGEffectsConfig;
 import com.xm666.rpgeffects.RPGMobEffects;
