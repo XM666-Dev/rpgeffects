@@ -2,15 +2,25 @@ package com.xm666.rpgeffects.mixin;
 
 import com.xm666.rpgeffects.RPGEffectsConfig;
 import com.xm666.rpgeffects.RPGMobEffects;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 public class FireMixin {
+    @Mixin(MobEffectInstance.class)
+    private static class MobEffectInstanceMixin {
+        @Inject(method = "onEffectStarted", at = @At("TAIL"))
+        private void igniteForEffectDuration(LivingEntity livingEntity, CallbackInfo callback) {
+            var effect = (MobEffectInstance) (Object) this;
+            if (effect.getEffect().equals(RPGMobEffects.BURNING)) {
+                livingEntity.igniteForTicks(effect.getDuration());
+            }
+        }
+    }
+
     @Mixin(Entity.class)
     private static class EntityMixin {
         @ModifyConstant(method = "baseTick", constant = @Constant(intValue = 20))
@@ -35,16 +45,6 @@ public class FireMixin {
                 return amount * (burning.getAmplifier() + 2.0F);
             }
             return Math.scalb(amount, burning.getAmplifier());
-        }
-
-        @ModifyArg(method = "baseTick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setRemainingFireTicks(I)V", ordinal = 1))
-        private int modifyRemainingFireTicks(int remainingFireTicks) {
-            if (remainingFireTicks > 0 || !((Object) this instanceof LivingEntity living)) return remainingFireTicks;
-
-            var burning = living.getEffect(RPGMobEffects.BURNING);
-            if (burning == null) return remainingFireTicks;
-
-            return 20;
         }
     }
 }

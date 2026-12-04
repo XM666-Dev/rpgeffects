@@ -1,20 +1,24 @@
 {
   "required": true,
   "package": "com.xm666.rpgeffects.mixin",
+  "plugin": "com.xm666.rpgeffects.MixinConfigPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CapOverrideMixin$EffectCommandsMixin",
     "CapOverrideMixin$MobEffectInstanceDetailsMixin",
     "CapOverrideMixin$MobEffectInstanceMixin",
     "EffectLevelMixin$PotionContentsMixin",
+    "EnchantmentLevelMixin",
     "FireMixin$EntityMixin",
+    "FireMixin$MobEffectInstanceMixin",
     "HealOrHarmMixin$HealOrHarmMobEffectMixin",
     "PoisonMixin$PoisonMobEffectMixin",
     "RegenerationMixin$RegenerationMobEffectMixin",
     "WitherMixin$WitherMobEffectMixin"
   ],
   "client": [
-    "ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin"
+    "ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin",
+    "jade.JadeEffectLevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
