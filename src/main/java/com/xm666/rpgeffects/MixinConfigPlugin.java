@@ -1,6 +1,8 @@
 package com.xm666.rpgeffects;
 
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLLoader;
+import net.neoforged.fml.mclanguageprovider.MinecraftModContainer;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -13,6 +15,8 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public void onLoad(String mixinPackage) {
+        var container = new MinecraftModContainer(FMLLoader.getLoadingModList().getModFileById(RPGEffects.MODID).getMods().getFirst());
+        container.registerConfig(ModConfig.Type.STARTUP, MixinConfig.SPEC);
         this.mixinPackage = mixinPackage;
     }
 
@@ -23,6 +27,8 @@ public class MixinConfigPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (!MixinConfig.BURNING.get() && mixinClassName.startsWith(mixinPackage + ".rpgeffects.FireMixin$"))
+            return false;
         var packageFromIndex = mixinPackage.length() + 1;
         var packageToIndex = mixinClassName.indexOf('.', packageFromIndex);
         var packageName = mixinClassName.substring(packageFromIndex, packageToIndex);

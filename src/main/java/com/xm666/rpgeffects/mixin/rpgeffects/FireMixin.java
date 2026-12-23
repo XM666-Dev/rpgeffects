@@ -1,7 +1,7 @@
 package com.xm666.rpgeffects.mixin.rpgeffects;
 
-import com.xm666.rpgeffects.RPGEffectsConfig;
-import com.xm666.rpgeffects.RPGMobEffects;
+import com.xm666.rpgeffects.MixinConfig;
+import com.xm666.rpgeffects.effect.Effects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -15,7 +15,7 @@ public class FireMixin {
         @Inject(method = "onEffectStarted", at = @At("TAIL"))
         private void igniteForEffectDuration(LivingEntity livingEntity, CallbackInfo callback) {
             var effect = (MobEffectInstance) (Object) this;
-            if (effect.getEffect().equals(RPGMobEffects.BURNING)) {
+            if (effect.getEffect().equals(Effects.BURNING)) {
                 livingEntity.igniteForTicks(effect.getDuration());
             }
         }
@@ -25,10 +25,10 @@ public class FireMixin {
     private static class EntityMixin {
         @ModifyConstant(method = "baseTick", constant = @Constant(intValue = 20))
         private int modifyInterval(int constant) {
-            if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get() || !((Object) this instanceof LivingEntity living))
+            if (MixinConfig.LINEAR_EFFECT_SCALING.get() || !((Object) this instanceof LivingEntity living))
                 return constant;
 
-            var burning = living.getEffect(RPGMobEffects.BURNING);
+            var burning = living.getEffect(Effects.BURNING);
             if (burning == null) return constant;
 
             return 10;
@@ -38,10 +38,10 @@ public class FireMixin {
         private float modifyAmount(float amount) {
             if (!((Object) this instanceof LivingEntity living)) return amount;
 
-            var burning = living.getEffect(RPGMobEffects.BURNING);
+            var burning = living.getEffect(Effects.BURNING);
             if (burning == null) return amount;
 
-            if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+            if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
                 return amount * (burning.getAmplifier() + 2.0F);
             }
             return Math.scalb(amount, burning.getAmplifier());

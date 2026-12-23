@@ -1,6 +1,6 @@
 package com.xm666.rpgeffects.handler;
 
-import com.xm666.rpgeffects.RPGEffectsConfig;
+import com.xm666.rpgeffects.MixinConfig;
 
 public final class RegenerationHandler {
     public static final int MIN_HEALING_INTERVAL = 1;
@@ -8,7 +8,7 @@ public final class RegenerationHandler {
     private static final int MAX_FREQUENCY_AMPLIFIER = 5;
 
     public static int getHealingInterval(int amplifier) {
-        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
             return BASE_HEALING_INTERVAL;
         }
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
@@ -18,7 +18,7 @@ public final class RegenerationHandler {
     }
 
     public static float getHealingAmount(float baseAmount, int amplifier) {
-        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
             return baseAmount * (amplifier + 1.0F);
         }
         if (amplifier <= MAX_FREQUENCY_AMPLIFIER) {

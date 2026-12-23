@@ -14,7 +14,7 @@ public class HeavyStepsEffect extends MobEffect {
         addAttributeModifier(
                 Attributes.JUMP_STRENGTH,
                 ResourceLocation.fromNamespaceAndPath(RPGEffects.MODID, "heavy_steps"),
-                -0.25,
+                -0.05,
                 AttributeModifier.Operation.ADD_VALUE
         );
     }

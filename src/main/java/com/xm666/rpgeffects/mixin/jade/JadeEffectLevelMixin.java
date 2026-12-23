@@ -1,5 +1,6 @@
 package com.xm666.rpgeffects.mixin.jade;
 
+import com.xm666.rpgeffects.MixinConfig;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -14,6 +15,7 @@ import snownee.jade.addon.vanilla.StatusEffectsProvider;
 public class JadeEffectLevelMixin {
     @Inject(method = "getEffectName", at = @At("HEAD"), cancellable = true)
     private static void useNumericEffectLevel(MobEffectInstance mobEffectInstance, CallbackInfoReturnable<Component> callback) {
+        if (!MixinConfig.NUMERIC_EFFECT_LEVELS.get()) return;
         MutableComponent name = mobEffectInstance.getEffect().value().getDisplayName().copy();
         if (mobEffectInstance.getAmplifier() >= 1) {
             name.append(CommonComponents.SPACE)

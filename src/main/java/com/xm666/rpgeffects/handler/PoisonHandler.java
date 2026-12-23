@@ -1,6 +1,6 @@
 package com.xm666.rpgeffects.handler;
 
-import com.xm666.rpgeffects.RPGEffectsConfig;
+import com.xm666.rpgeffects.MixinConfig;
 
 public final class PoisonHandler {
     public static final int MIN_DAMAGE_INTERVAL = 10;
@@ -8,7 +8,7 @@ public final class PoisonHandler {
     private static final int MAX_FREQUENCY_AMPLIFIER = 4;
 
     public static int getDamageFrequency(int amplifier) {
-        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
             return BASE_DAMAGE_INTERVAL;
         }
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
@@ -18,7 +18,7 @@ public final class PoisonHandler {
     }
 
     public static float getCompensatedDamage(float baseDamage, int amplifier) {
-        if (RPGEffectsConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
             return baseDamage * (amplifier + 1.0F);
         }
         var frequency = getDamageFrequency(amplifier);

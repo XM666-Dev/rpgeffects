@@ -27,7 +27,7 @@ Use `--offline` only when the required Gradle and Minecraft artifacts are alread
 
 ## Coding Style & Naming Conventions
 
-Use four-space indentation, UTF-8, and standard Java brace placement. Classes use `PascalCase`; methods, fields, and registry IDs use `camelCase`, `UPPER_SNAKE_CASE`, and `snake_case`, respectively. Name Mixins after their target (for example, `PoisonMixin`) and keep injections narrowly scoped. Put timing/scaling formulas in handlers instead of duplicating them across Mixins. Keep configurable gameplay behavior behind values in `RPGEffectsConfig`, preserving existing behavior as the default unless a change explicitly requires otherwise. Register every new Mixin in `rpgeffects.mixins.json`; client-only Mixins must use its `client` section. Add configuration screen translation keys to both `en_us.json` and `zh_cn.json`.
+Use four-space indentation, UTF-8, and standard Java brace placement. Classes use `PascalCase`; methods, fields, and registry IDs use `camelCase`, `UPPER_SNAKE_CASE`, and `snake_case`, respectively. Name Mixins after their target (for example, `PoisonMixin`) and keep injections narrowly scoped. Put timing/scaling formulas in handlers instead of duplicating them across Mixins. Keep configurable gameplay behavior behind values in `MixinConfig`, preserving existing behavior as the default unless a change explicitly requires otherwise. Register every new Mixin in `rpgeffects.mixins.json`; client-only Mixins must use its `client` section. Add configuration screen translation keys to both `en_us.json` and `zh_cn.json`.
 
 ## Testing Guidelines
 

@@ -17,8 +17,8 @@
     "rpgeffects.WitherMixin$WitherMobEffectMixin"
   ],
   "client": [
-    "rpgeffects.ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin",
-    "jade.JadeEffectLevelMixin"
+    "jade.JadeEffectLevelMixin",
+    "rpgeffects.ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

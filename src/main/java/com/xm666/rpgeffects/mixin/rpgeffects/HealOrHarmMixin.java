@@ -1,6 +1,7 @@
 package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import com.xm666.rpgeffects.MixinConfig;
 import com.xm666.rpgeffects.handler.HealOrHarmHandler;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -21,12 +22,12 @@ public class HealOrHarmMixin {
 
         @ModifyArg(method = "applyInstantenousEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;heal(F)V"))
         private float scaleInstantHealing(float healAmount, @Local(argsOnly = true) int amplifier, @Local(argsOnly = true) double health) {
-            return HealOrHarmHandler.scaleInstantAmount(healAmount, amplifier, health, 4);
+            return MixinConfig.INSTANT_EFFECT_SCALING.get() ? HealOrHarmHandler.scaleInstantAmount(healAmount, amplifier, health, 4) : healAmount;
         }
 
         @ModifyArg(method = "applyInstantenousEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
         private float scaleInstantDamage(float amount, @Local(argsOnly = true) int amplifier, @Local(argsOnly = true) double health) {
-            return HealOrHarmHandler.scaleInstantAmount(amount, amplifier, health, 6);
+            return MixinConfig.INSTANT_EFFECT_SCALING.get() ? HealOrHarmHandler.scaleInstantAmount(amount, amplifier, health, 6) : amount;
         }
     }
 }
