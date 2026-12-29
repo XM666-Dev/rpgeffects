@@ -46,11 +46,11 @@ public final class MixinConfig {
             .define("extendedEffectLevels", true);
 
     public static final ModConfigSpec.BooleanValue NUMERIC_EFFECT_LEVELS = BUILDER
-            .comment("Show numeric effect levels in inventory, potion tooltips and Jade.")
+            .comment("Show numbers for potion potency translation keys.")
             .define("numericEffectLevels", true);
 
     public static final ModConfigSpec.BooleanValue NUMERIC_ENCHANTMENT_LEVELS = BUILDER
-            .comment("Show numeric enchantment levels.")
+            .comment("Show numbers for enchantment level translation keys.")
             .define("numericEnchantmentLevels", true);
 
     private static final ModConfigSpec.Builder LEVELS_END = BUILDER.pop();

@@ -29,7 +29,7 @@
   "rpgeffects.configuration.extendedEffectLevels": "扩展效果等级",
   "rpgeffects.configuration.extendedEffectLevels.tooltip": "允许命令与存档中的效果等级超出原版范围。更改后需重启。",
   "rpgeffects.configuration.numericEffectLevels": "数字效果等级",
-  "rpgeffects.configuration.numericEffectLevels.tooltip": "在物品栏、药水提示和 Jade 中显示数字效果等级。",
+  "rpgeffects.configuration.numericEffectLevels.tooltip": "以数字显示使用药水等级翻译键的文本。",
   "rpgeffects.configuration.numericEnchantmentLevels": "数字附魔等级",
-  "rpgeffects.configuration.numericEnchantmentLevels.tooltip": "显示数字附魔等级。"
+  "rpgeffects.configuration.numericEnchantmentLevels.tooltip": "以数字显示使用附魔等级翻译键的文本。"
 }

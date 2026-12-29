@@ -29,7 +29,7 @@
   "rpgeffects.configuration.extendedEffectLevels": "Extended Effect Levels",
   "rpgeffects.configuration.extendedEffectLevels.tooltip": "Allow levels outside the vanilla range in commands and saved effects. Restart required.",
   "rpgeffects.configuration.numericEffectLevels": "Numeric Effect Levels",
-  "rpgeffects.configuration.numericEffectLevels.tooltip": "Show numeric effect levels in inventory, potion tooltips, and Jade.",
+  "rpgeffects.configuration.numericEffectLevels.tooltip": "Show numbers for potion potency translation keys.",
   "rpgeffects.configuration.numericEnchantmentLevels": "Numeric Enchantment Levels",
-  "rpgeffects.configuration.numericEnchantmentLevels.tooltip": "Show numeric enchantment levels."
+  "rpgeffects.configuration.numericEnchantmentLevels.tooltip": "Show numbers for enchantment level translation keys."
 }

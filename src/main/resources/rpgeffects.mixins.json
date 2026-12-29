@@ -7,18 +7,13 @@
     "rpgeffects.CapOverrideMixin$EffectCommandsMixin",
     "rpgeffects.CapOverrideMixin$MobEffectInstanceDetailsMixin",
     "rpgeffects.CapOverrideMixin$MobEffectInstanceMixin",
-    "rpgeffects.EffectLevelMixin$PotionContentsMixin",
-    "rpgeffects.EnchantmentLevelMixin",
+    "rpgeffects.ComponentMixin",
     "rpgeffects.FireMixin$EntityMixin",
     "rpgeffects.FireMixin$MobEffectInstanceMixin",
     "rpgeffects.HealOrHarmMixin$HealOrHarmMobEffectMixin",
     "rpgeffects.PoisonMixin$PoisonMobEffectMixin",
     "rpgeffects.RegenerationMixin$RegenerationMobEffectMixin",
     "rpgeffects.WitherMixin$WitherMobEffectMixin"
-  ],
-  "client": [
-    "jade.JadeEffectLevelMixin",
-    "rpgeffects.ClientEffectLevelMixin$EffectRenderingInventoryScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
