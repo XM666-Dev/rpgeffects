@@ -8,7 +8,7 @@ public final class PoisonHandler {
     private static final int MAX_FREQUENCY_AMPLIFIER = 4;
 
     public static int getDamageFrequency(int amplifier) {
-        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
             return BASE_DAMAGE_INTERVAL;
         }
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
@@ -18,7 +18,7 @@ public final class PoisonHandler {
     }
 
     public static float getCompensatedDamage(float baseDamage, int amplifier) {
-        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
             return baseDamage * (amplifier + 1.0F);
         }
         var frequency = getDamageFrequency(amplifier);

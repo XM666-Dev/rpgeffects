@@ -1,48 +1,50 @@
 package com.xm666.rpgeffects.mixin.rpgeffects;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.serialization.Codec;
 import com.xm666.rpgeffects.MixinConfig;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.commands.EffectCommands;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 public class CapOverrideMixin {
     @Mixin(MobEffectInstance.class)
     private static class MobEffectInstanceMixin {
-        @ModifyConstant(method = "<init>(Lnet/minecraft/core/Holder;IIZZZLnet/minecraft/world/effect/MobEffectInstance;)V", constant = @Constant(intValue = 0))
-        private static int modifyLowerLimit(int constant) {
-            return MixinConfig.EXTENDED_EFFECT_LEVELS.get() ? Integer.MIN_VALUE : constant;
+        @Shadow private int amplifier;
+
+        @Inject(method = "writeDetailsTo", at = @At("TAIL"))
+        private void rpgeffects$saveFullAmplifier(CompoundTag tag, CallbackInfo callback) {
+            if (MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) && (amplifier > Byte.MAX_VALUE || amplifier < 0)) {
+                tag.putInt("rpgeffects:amplifier", amplifier);
+            }
         }
 
-        @ModifyConstant(method = "<init>(Lnet/minecraft/core/Holder;IIZZZLnet/minecraft/world/effect/MobEffectInstance;)V", constant = @Constant(intValue = 255))
-        private static int modifyUpperLimit(int constant) {
-            return MixinConfig.EXTENDED_EFFECT_LEVELS.get() ? Integer.MAX_VALUE : constant;
-        }
-    }
-
-    @Mixin(targets = "net.minecraft.world.effect.MobEffectInstance$Details")
-    private static class MobEffectInstanceDetailsMixin {
-        @ModifyExpressionValue(method = "lambda$static$1", at = @At(value = "FIELD", target = "Lnet/minecraft/util/ExtraCodecs;UNSIGNED_BYTE:Lcom/mojang/serialization/Codec;", opcode = Opcodes.GETSTATIC))
-        private static Codec<Integer> allowAnyAmplifierInCodec(Codec<Integer> original) {
-            return MixinConfig.EXTENDED_EFFECT_LEVELS.get() ? Codec.INT : original;
+        @Inject(method = "loadSpecifiedEffect", at = @At("RETURN"))
+        private static void rpgeffects$readFullAmplifier(MobEffect effect, CompoundTag tag,
+                                                         CallbackInfoReturnable<MobEffectInstance> callback) {
+            if (MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) && tag.contains("rpgeffects:amplifier", 3)) {
+                ((MobEffectInstanceMixin) (Object) callback.getReturnValue()).amplifier = tag.getInt("rpgeffects:amplifier");
+            }
         }
     }
 
     @Mixin(EffectCommands.class)
     private static class EffectCommandsMixin {
         @ModifyConstant(method = "register", constant = @Constant(intValue = 0))
-        private static int modifyLowerLimit(int constant) {
-            return MixinConfig.EXTENDED_EFFECT_LEVELS.get() ? Integer.MIN_VALUE : constant;
+        private static int rpgeffects$modifyLowerLimit(int limit) {
+            return MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) ? Integer.MIN_VALUE : limit;
         }
 
         @ModifyConstant(method = "register", constant = @Constant(intValue = 255))
-        private static int modifyUpperLimit(int constant) {
-            return MixinConfig.EXTENDED_EFFECT_LEVELS.get() ? Integer.MAX_VALUE : constant;
+        private static int rpgeffects$modifyUpperLimit(int limit) {
+            return MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) ? Integer.MAX_VALUE : limit;
         }
     }
 }

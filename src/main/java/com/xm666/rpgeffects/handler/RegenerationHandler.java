@@ -8,7 +8,7 @@ public final class RegenerationHandler {
     private static final int MAX_FREQUENCY_AMPLIFIER = 5;
 
     public static int getHealingInterval(int amplifier) {
-        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
             return BASE_HEALING_INTERVAL;
         }
         if (amplifier > MAX_FREQUENCY_AMPLIFIER) {
@@ -18,7 +18,7 @@ public final class RegenerationHandler {
     }
 
     public static float getHealingAmount(float baseAmount, int amplifier) {
-        if (MixinConfig.LINEAR_EFFECT_SCALING.get()) {
+        if (MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
             return baseAmount * (amplifier + 1.0F);
         }
         if (amplifier <= MAX_FREQUENCY_AMPLIFIER) {
