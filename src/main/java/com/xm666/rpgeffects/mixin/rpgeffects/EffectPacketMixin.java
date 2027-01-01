@@ -15,8 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ClientboundUpdateMobEffectPacket.class)
 abstract class EffectPacketMixin implements EffectAmplifierAccess {
-    @Shadow @Final private byte effectAmplifier;
-    @Unique private Integer rpgeffects$extendedAmplifier;
+    @Shadow
+    @Final
+    private byte effectAmplifier;
+    @Unique
+    private Integer rpgeffects$extendedAmplifier;
 
     @Inject(method = "<init>(ILnet/minecraft/world/effect/MobEffectInstance;)V", at = @At("RETURN"))
     private void rpgeffects$capture(int id, MobEffectInstance effect, CallbackInfo callback) {

@@ -8,7 +8,8 @@ import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.fml.ModLoadingContext;
 
 public final class ClientConfigHandler {
-    private ClientConfigHandler() {}
+    private ClientConfigHandler() {
+    }
 
     public static void register() {
         ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,

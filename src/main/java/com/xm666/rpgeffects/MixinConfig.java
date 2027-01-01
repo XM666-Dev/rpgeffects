@@ -59,7 +59,8 @@ public final class MixinConfig {
 
     public static final ForgeConfigSpec SPEC = BUILDER.build();
 
-    private MixinConfig() {}
+    private MixinConfig() {
+    }
 
     public static void load() {
         var path = FMLPaths.CONFIGDIR.get().resolve("rpgeffects-startup.toml");

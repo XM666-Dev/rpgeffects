@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class CapOverrideMixin {
     @Mixin(MobEffectInstance.class)
     private static class MobEffectInstanceMixin {
-        @Shadow private int amplifier;
+        @Shadow
+        private int amplifier;
 
         @Inject(method = "writeDetailsTo", at = @At("TAIL"))
         private void rpgeffects$saveFullAmplifier(CompoundTag tag, CallbackInfo callback) {

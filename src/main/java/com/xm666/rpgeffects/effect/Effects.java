@@ -5,8 +5,8 @@ import com.xm666.rpgeffects.RPGEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class Effects {
     private static final DeferredRegister<MobEffect> MOB_EFFECTS =

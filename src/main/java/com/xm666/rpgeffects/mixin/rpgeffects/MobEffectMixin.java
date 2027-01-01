@@ -41,7 +41,7 @@ abstract class MobEffectMixin {
     @ModifyArg(method = "applyEffectTick", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z", ordinal = 0))
     private float rpgeffects$scalePoison(float amount, @Local(argsOnly = true) LivingEntity entity,
-                                        @Local(argsOnly = true) int amplifier) {
+                                         @Local(argsOnly = true) int amplifier) {
         if (!MixinConfig.enabled(MixinConfig.POISON_SCALING)) return amount;
         return Math.max(0.0F, Math.min(entity.getHealth() - 1.0F, PoisonHandler.getCompensatedDamage(amount, amplifier)));
     }

@@ -2,7 +2,7 @@
   "required": true,
   "package": "com.xm666.rpgeffects.mixin",
   "compatibilityLevel": "JAVA_17",
-"refmap": "rpgeffects.refmap.json",
+  "refmap": "rpgeffects.refmap.json",
   "mixins": [
     "rpgeffects.CapOverrideMixin$EffectCommandsMixin",
     "rpgeffects.CapOverrideMixin$MobEffectInstanceMixin",

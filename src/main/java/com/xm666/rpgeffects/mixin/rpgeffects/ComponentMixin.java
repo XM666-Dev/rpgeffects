@@ -9,7 +9,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 @Mixin(TranslatableContents.class)
 abstract class ComponentMixin {
-    @Shadow public abstract String getKey();
+    @Shadow
+    public abstract String getKey();
 
     @ModifyArg(method = "decompose", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/network/chat/contents/TranslatableContents;decomposeTemplate(Ljava/lang/String;Ljava/util/function/Consumer;)V"),
