@@ -4,7 +4,7 @@ import com.xm666.rpgeffects.MixinConfig;
 
 public class HealOrHarmHandler {
     public static float scaleDirectAmount(float amount, int amplifier, int baseAmount) {
-        if (!MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
+        if (!MixinConfig.enabled(MixinConfig.INSTANT_EFFECT_SCALING) || !MixinConfig.enabled(MixinConfig.LINEAR_EFFECT_SCALING)) {
             return amount;
         }
         return baseAmount * (amplifier + 1.0F);

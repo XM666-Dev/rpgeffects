@@ -1,6 +1,7 @@
 package com.xm666.rpgeffects.mixin.rpgeffects;
 
 import com.xm666.rpgeffects.MixinConfig;
+import com.xm666.rpgeffects.effect.BurningEffect;
 import com.xm666.rpgeffects.effect.Effects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -15,21 +16,16 @@ public class FireMixin {
     private abstract static class LivingEntityMixin {
         @Inject(method = "onEffectAdded", at = @At("TAIL"))
         private void rpgeffects$igniteOnAdd(MobEffectInstance effect, Entity source, CallbackInfo callback) {
-            rpgeffects$ignite(effect);
+            if (effect.getEffect() instanceof BurningEffect burning) {
+                burning.ignite((LivingEntity) (Object) this, effect);
+            }
         }
 
         @Inject(method = "onEffectUpdated", at = @At("TAIL"))
         private void rpgeffects$igniteOnUpdate(MobEffectInstance effect, boolean updateAttributes, Entity source,
                                                CallbackInfo callback) {
-            if (updateAttributes) rpgeffects$ignite(effect);
-        }
-
-        @Unique
-        private void rpgeffects$ignite(MobEffectInstance effect) {
-            LivingEntity entity = (LivingEntity) (Object) this;
-            if (!entity.level().isClientSide && Effects.BURNING != null && Effects.BURNING.isPresent()
-                    && effect.getEffect() == Effects.BURNING.get()) {
-                entity.setRemainingFireTicks(Math.max(entity.getRemainingFireTicks(), effect.getDuration()));
+            if (updateAttributes && effect.getEffect() instanceof BurningEffect burning) {
+                burning.ignite((LivingEntity) (Object) this, effect);
             }
         }
     }

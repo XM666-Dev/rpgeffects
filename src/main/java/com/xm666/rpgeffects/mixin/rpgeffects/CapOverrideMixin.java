@@ -1,18 +1,22 @@
 package com.xm666.rpgeffects.mixin.rpgeffects;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.xm666.rpgeffects.MixinConfig;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.commands.EffectCommands;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 public class CapOverrideMixin {
     @Mixin(MobEffectInstance.class)
@@ -27,25 +31,29 @@ public class CapOverrideMixin {
             }
         }
 
-        @Inject(method = "loadSpecifiedEffect", at = @At("RETURN"))
-        private static void rpgeffects$readFullAmplifier(MobEffect effect, CompoundTag tag,
-                                                         CallbackInfoReturnable<MobEffectInstance> callback) {
-            if (MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) && tag.contains("rpgeffects:amplifier", 3)) {
-                ((MobEffectInstanceMixin) (Object) callback.getReturnValue()).amplifier = tag.getInt("rpgeffects:amplifier");
-            }
+        @ModifyExpressionValue(method = "loadSpecifiedEffect", at = @At(value = "INVOKE",
+                target = "Ljava/lang/Math;max(II)I", remap = false))
+        private static int rpgeffects$readFullAmplifier(int vanilla, @Local(argsOnly = true) CompoundTag tag) {
+            return MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) && tag.contains("rpgeffects:amplifier", Tag.TAG_INT)
+                    ? tag.getInt("rpgeffects:amplifier") : vanilla;
         }
     }
 
     @Mixin(EffectCommands.class)
     private static class EffectCommandsMixin {
-        @ModifyConstant(method = "register", constant = @Constant(intValue = 0))
-        private static int rpgeffects$modifyLowerLimit(int limit) {
-            return MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) ? Integer.MIN_VALUE : limit;
-        }
+        @Unique
+        private static final String INTEGER_BOUNDS =
+                "Lcom/mojang/brigadier/arguments/IntegerArgumentType;integer(II)Lcom/mojang/brigadier/arguments/IntegerArgumentType;";
 
-        @ModifyConstant(method = "register", constant = @Constant(intValue = 255))
-        private static int rpgeffects$modifyUpperLimit(int limit) {
-            return MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS) ? Integer.MAX_VALUE : limit;
+        @WrapOperation(method = "register", at = @At(value = "INVOKE", target = INTEGER_BOUNDS, remap = false),
+                slice = @Slice(from = @At(value = "INVOKE", target = INTEGER_BOUNDS, ordinal = 1, remap = false)),
+                require = 2)
+        private static IntegerArgumentType rpgeffects$extendAmplifierBounds(int min, int max,
+                                                                            Operation<IntegerArgumentType> original) {
+            if (MixinConfig.enabled(MixinConfig.EXTENDED_EFFECT_LEVELS)) {
+                return original.call(Integer.MIN_VALUE, Integer.MAX_VALUE);
+            }
+            return original.call(min, max);
         }
     }
 }
